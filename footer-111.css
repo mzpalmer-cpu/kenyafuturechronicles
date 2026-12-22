@@ -1,0 +1,9 @@
+footer .builder-credit{justify-content:center;padding:20px var(--pad);text-align:left}
+footer .builder-credit a{color:#181816;flex-wrap:nowrap;gap:20px;text-decoration:none;line-height:1.5}
+footer .builder-credit img{width:112px;height:auto;flex:none}
+footer .builder-credit strong{display:inline;white-space:nowrap}
+@media(max-width:640px){
+ footer .builder-credit a{flex-direction:column;text-align:center;gap:10px;font-size:13px}
+ footer .builder-credit strong{display:block;font-size:14px}
+ footer .builder-credit img{width:96px}
+}
