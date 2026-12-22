@@ -1,0 +1,28 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+<FilesMatch "(?i)^(\.|.*\.(bak|zip|tar|env|log|sql|php[0-9]?|phtml|cgi|sh|ini|map|old|swp))">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-src 'none'; frame-ancestors 'none'"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+
+# Apply within kenya only. Prevent inherited long-lived caching.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch ".+">
+    Header onsuccess unset Cache-Control
+    Header onsuccess unset CDN-Cache-Control
+    Header onsuccess unset Expires
+    Header always unset Expires
+    Header always set Cache-Control "private, no-store"
+    Header always set CDN-Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
